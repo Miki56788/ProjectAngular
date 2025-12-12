@@ -1,0 +1,119 @@
+:root {
+  --tf-dark: #0A0F24;
+  --tf-blue: #1A73E8;
+  --tf-electric: #4FC3F7;
+  --tf-violet: #7B2FF7;
+  --tf-white: #FFFFFF;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: var(--tf-dark);
+  color: var(--tf-white);
+}
+
+a {
+  color: var(--tf-electric);
+}
+
+a:hover {
+  color: var(--tf-violet);
+}
+
+.container {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(79, 195, 247, 0.35);
+  padding-bottom: 10px;
+  color: var(--tf-white);
+}
+
+.card {
+  margin-bottom: 20px;
+  background: rgba(10, 15, 36, 0.9);
+  border: 1px solid rgba(26, 115, 232, 0.35);
+  box-shadow: 0 8px 24px rgba(26, 115, 232, 0.18), 0 4px 10px rgba(10, 15, 36, 0.6);
+  color: var(--tf-white);
+}
+
+.card-header {
+  background: linear-gradient(90deg, rgba(26, 115, 232, 0.2), rgba(79, 195, 247, 0.2));
+  border-bottom: 1px solid rgba(79, 195, 247, 0.45);
+  font-weight: 600;
+  color: var(--tf-white);
+}
+
+.alert {
+  margin-top: 20px;
+  background: rgba(79, 195, 247, 0.1);
+  border-color: rgba(79, 195, 247, 0.4);
+  color: var(--tf-white);
+}
+
+.btn-primary {
+  background: var(--tf-blue);
+  border-color: var(--tf-blue);
+  color: var(--tf-white);
+  box-shadow: 0 0 12px rgba(26, 115, 232, 0.6);
+}
+
+.btn-primary:hover {
+  background: var(--tf-electric);
+  border-color: var(--tf-electric);
+  box-shadow: 0 0 16px rgba(79, 195, 247, 0.7);
+}
+
+.btn-secondary,
+.btn-outline-primary,
+.btn-outline-danger {
+  color: var(--tf-white);
+}
+
+.form-control,
+.form-select,
+.form-check-input,
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(79, 195, 247, 0.35);
+  color: var(--tf-white);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.navbar {
+  background: rgba(10, 15, 36, 0.95) !important;
+  border-bottom: 1px solid rgba(79, 195, 247, 0.35);
+  box-shadow: 0 6px 18px rgba(10, 15, 36, 0.7);
+}
+
+.navbar-brand,
+.nav-link {
+  color: var(--tf-white) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--tf-electric) !important;
+}
+
+.card-title {
+  color: var(--tf-white);
+}
+
+.card-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.text-muted {
+  color: rgba(255, 255, 255, 0.65) !important;
+}

@@ -1,0 +1,62 @@
+<div class="my-feature">
+  <h2>My Personal Showcase</h2>
+
+  <section class="card">
+    <div class="card-header">
+      <h4>External Music Search (My API)</h4>
+      <div class="search">
+        <input [(ngModel)]="searchTerm" placeholder="Search term (e.g. k-pop, jazz, rock)" />
+        <button class="btn btn-primary" (click)="loadList()">Search</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="list">
+        <div class="item" *ngFor="let item of apiItems$ | async">
+          <img *ngIf="item.image" [src]="item.image" alt="{{item.title}}">
+          <div class="meta">
+            <div class="title">{{item.title}}</div>
+            <div class="subtitle">{{item.subtitle || 'Unknown artist'}}</div>
+            <div class="actions">
+              <button class="btn btn-sm btn-outline-primary" (click)="showDetails(item)">Details</button>
+              <button class="btn btn-sm btn-outline-success" (click)="addToFavorites(item)">Favorite</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h4>My Favorites (Local Only)</h4>
+    </div>
+    <div class="card-body">
+      <div class="list">
+        <div class="item" *ngFor="let fav of favorites">
+          <div class="meta">
+            <div class="title">{{fav.title}}</div>
+            <div class="subtitle">{{fav.artistId || 'Unknown artist'}}</div>
+            <div class="actions">
+              <button class="btn btn-sm btn-outline-danger" (click)="fav.id && removeFavorite(fav.id)">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="favorites.length === 0" class="empty">No favorites yet. Add some from the list above.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h4>My Upload (Local Preview)</h4>
+    </div>
+    <div class="card-body upload-area">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <div class="preview" *ngIf="previewDataUrl">
+        <img [src]="previewDataUrl" alt="Preview">
+        <div class="info">{{uploadInfo}}</div>
+      </div>
+      <div class="empty" *ngIf="!previewDataUrl">Select an image to preview.</div>
+    </div>
+  </section>
+</div>

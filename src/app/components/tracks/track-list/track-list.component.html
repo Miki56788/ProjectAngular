@@ -1,0 +1,185 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2 class="page-header">Tracks</h2>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h4>Add Track</h4>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="trackForm" (ngSubmit)="onSubmit()">
+          <div class="alert alert-danger" *ngIf="error">
+            {{error}}
+          </div>
+          <div class="alert alert-success" *ngIf="success">
+            {{success}}
+          </div>
+          
+          <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" formControlName="title" 
+                  [ngClass]="{ 'is-invalid': f['title'].invalid && f['title'].touched }">
+            <div *ngIf="f['title'].invalid && f['title'].touched" class="invalid-feedback">
+              <div *ngIf="f['title'].errors?.['required']">Title is required</div>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="artistId" class="form-label">Artist</label>
+            <select class="form-select" id="artistId" formControlName="artistId"
+                  [ngClass]="{ 'is-invalid': f['artistId'].invalid && f['artistId'].touched }">
+              <option value="">Select Artist</option>
+              <option *ngFor="let artist of artists" [value]="artist.id">{{artist.name}}</option>
+            </select>
+            <div *ngIf="f['artistId'].invalid && f['artistId'].touched" class="invalid-feedback">
+              <div *ngIf="f['artistId'].errors?.['required']">Artist is required</div>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="genreId" class="form-label">Genre</label>
+            <select class="form-select" id="genreId" formControlName="genreId"
+                  [ngClass]="{ 'is-invalid': f['genreId'].invalid && f['genreId'].touched }">
+              <option value="">Select Genre</option>
+              <option *ngFor="let genre of genres" [value]="genre.id">{{genre.name}}</option>
+            </select>
+            <div *ngIf="f['genreId'].invalid && f['genreId'].touched" class="invalid-feedback">
+              <div *ngIf="f['genreId'].errors?.['required']">Genre is required</div>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="duration" class="form-label">Duration (hh:mm:ss)</label>
+            <input type="text" class="form-control" id="duration" formControlName="duration">
+          </div>
+          
+          <div class="mb-3">
+            <label for="release_date" class="form-label">Release Date</label>
+            <input type="date" class="form-control" id="release_date" formControlName="release_date">
+          </div>
+          
+          <div class="mb-3">
+            <label for="audioUrl" class="form-label">Audio URL (optional)</label>
+            <input type="text" class="form-control" id="audioUrl" formControlName="audioUrl" placeholder="http://localhost:8000/media/...">
+            <div class="form-text">Use the local demo file or any accessible audio URL.</div>
+          </div>
+          
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary" [disabled]="trackForm.invalid || submitting">
+              <span *ngIf="submitting" class="spinner-border spinner-border-sm me-1"></span>
+              {{ editMode ? 'Update' : 'Save' }}
+            </button>
+            <button *ngIf="editMode" type="button" class="btn btn-secondary mt-2" (click)="resetForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h4>Track List</h4>
+      </div>
+      <div class="card-body">
+        <!-- Filters Section -->
+        <div class="mb-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="filterArtist" class="form-label">Filter by Artist</label>
+              <select 
+                class="form-select" 
+                id="filterArtist" 
+                [(ngModel)]="selectedArtistId" 
+                (ngModelChange)="onArtistFilterChange()">
+                <option value="">All Artists</option>
+                <option *ngFor="let artist of artists" [value]="artist.id">{{artist.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="filterGenre" class="form-label">Filter by Genre</label>
+              <select 
+                class="form-select" 
+                id="filterGenre" 
+                [(ngModel)]="selectedGenreId" 
+                (ngModelChange)="onGenreFilterChange()">
+                <option value="">All Genres</option>
+                <option *ngFor="let genre of genres" [value]="genre.id">{{genre.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="searchTitle" class="form-label">Search by Title</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="searchTitle" 
+                placeholder="Enter track title..."
+                [(ngModel)]="searchText" 
+                (ngModelChange)="onSearchTextChange()">
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-md-12">
+              <button 
+                type="button" 
+                class="btn btn-secondary btn-sm" 
+                (click)="clearFilters()"
+                [disabled]="!selectedArtistId && !selectedGenreId && !searchText">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center" *ngIf="loading">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+        
+        <div *ngIf="!loading && filteredTracks.length === 0 && tracks.length === 0" class="alert alert-info">
+          No tracks found. Add a new track to get started.
+        </div>
+        
+        <div *ngIf="!loading && filteredTracks.length === 0 && tracks.length > 0" class="alert alert-info">
+          No tracks match your filters. Try adjusting your search criteria.
+        </div>
+        
+        <div class="track-list" *ngIf="!loading && filteredTracks.length > 0">
+          <div class="track-item" *ngFor="let track of filteredTracks">
+            <div class="card mb-3">
+              <div class="card-body">
+                <h5 class="card-title">{{ track.title }}</h5>
+                <p class="card-text">
+                  <small class="text-muted">
+                    Artist: {{ getArtistName(track.artistId) }} | 
+                    Genre: {{ getGenreName(track.genreId) }} | 
+                    Duration: {{ track.duration || '00:03:00' }} | 
+                    Released: {{ track.release_date | date }}
+                  </small>
+                </p>
+                <div *ngIf="track.audioUrl" class="mt-2">
+                  <audio controls [src]="track.audioUrl" style="width: 100%; max-width: 500px;">
+                    Your browser does not support the audio element.
+                  </audio>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-sm" [ngClass]="favorites.isFavorite(track.id || '') ? 'btn-danger' : 'btn-outline-secondary'" (click)="track.id && favorites.toggle(track)">
+                    {{ favorites.isFavorite(track.id || '') ? '♥' : '♡' }} Favorite
+                  </button>
+                  <button class="btn btn-sm btn-outline-warning" (click)="addToCart(track)">Add to Cart</button>
+                  <button class="btn btn-sm btn-outline-primary" (click)="editTrack(track)">Edit</button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="deleteTrack(track.id!)">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

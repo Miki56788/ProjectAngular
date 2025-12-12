@@ -1,0 +1,28 @@
+<div class="jumbotron py-5 text-center">
+  <h1 class="tf-hero-title">Music is motion. Music is life.</h1>
+  <p class="tf-hero-subtitle">Feel the rhythm. Follow your flow.</p>
+  <a class="btn btn-primary btn-lg tf-cta-btn" routerLink="/genres" role="button">Open TrackFlow</a>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-12">
+    <h2>Featured Genres</h2>
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    <div class="text-center" *ngIf="loading">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+    <div class="row" *ngIf="!loading">
+      <div class="col-md-4 mb-4" *ngFor="let genre of genres">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{ genre.name }}</h5>
+            <p class="card-text">{{ genre.description || 'No description available' }}</p>
+            <a routerLink="/genres" class="btn btn-outline-primary">View Tracks</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

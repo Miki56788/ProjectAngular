@@ -1,0 +1,11 @@
+<div class="page">
+  <h2>My Favorites (Guest)</h2>
+  <div *ngIf="favorites.length === 0" class="empty">No favorites yet.</div>
+  <div class="card" *ngFor="let t of favorites">
+    <div class="title">{{t.title}}</div>
+    <div class="meta">Artist: {{t.artistId || 'N/A'}} | Genre: {{t.genreId || 'N/A'}}</div>
+    <div class="actions">
+      <button class="btn btn-sm btn-outline-danger" (click)="remove(t.id)">Remove</button>
+    </div>
+  </div>
+</div>

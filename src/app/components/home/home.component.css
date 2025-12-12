@@ -1,0 +1,40 @@
+.jumbotron {
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.15), rgba(123, 47, 247, 0.2));
+  border: 1px solid rgba(79, 195, 247, 0.35);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 30px rgba(10, 15, 36, 0.7), 0 6px 12px rgba(26, 115, 232, 0.25);
+}
+
+.tf-hero-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #1A73E8 0%, #4FC3F7 50%, #7B2FF7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+}
+
+.tf-hero-subtitle {
+  color: var(--tf-white);
+  font-size: 1.1rem;
+  margin-bottom: 1.4rem;
+  opacity: 0.9;
+}
+
+.tf-cta-btn {
+  padding: 0.75rem 1.6rem;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(26, 115, 232, 0.55);
+}
+
+.card {
+  height: 100%;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(26, 115, 232, 0.25), 0 6px 12px rgba(10, 15, 36, 0.6);
+}

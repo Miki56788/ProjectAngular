@@ -1,0 +1,15 @@
+<div class="page">
+  <h2>My Cart (Guest)</h2>
+  <div class="summary">Items: {{ count() }}</div>
+  <div *ngIf="cart.length === 0" class="empty">Cart is empty.</div>
+  <div class="card" *ngFor="let t of cart">
+    <div class="title">{{t.title}}</div>
+    <div class="meta">Artist: {{t.artistId || 'N/A'}} | Genre: {{t.genreId || 'N/A'}}</div>
+    <div class="actions">
+      <button class="btn btn-sm btn-outline-danger" (click)="remove(t.id)">Remove</button>
+    </div>
+  </div>
+  <div class="actions" *ngIf="cart.length > 0">
+    <button class="btn btn-sm btn-outline-secondary" (click)="clear()">Clear Cart</button>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+.my-feature {
+  padding: 1.5rem;
+  color: #e5e7eb;
+}
+
+.card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search input {
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  color: #e5e7eb;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  min-width: 220px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  background: #0b1220;
+}
+
+.item img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.meta .title {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.meta .subtitle {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.upload-area input {
+  margin-bottom: 0.5rem;
+}
+
+.preview img {
+  max-width: 200px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+}
+
+.empty {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+}
